@@ -1,0 +1,41 @@
+# Game cover attribution
+
+Downloaded from publicly accessible Steam store assets for display in this portfolio.
+
+- **Sekiro: Shadows Die Twice** — https://store.steampowered.com/app/814380/ — local asset: /images/games/sekiro-shadows-die-twice.jpg
+- **Ghost of Tsushima** — https://store.steampowered.com/app/2215430/ — local asset: /images/games/ghost-of-tsushima.jpg
+- **Lies of P** — https://store.steampowered.com/app/1627720/ — local asset: /images/games/lies-of-p.jpg
+- **expedition 33** — https://store.steampowered.com/app/1903340/ — local asset: /images/games/expedition-33.jpg
+- **battlefield 3** — https://store.steampowered.com/app/1238820/ — local asset: /images/games/battlefield-3.jpg
+- **prince of Persia forgotton sand** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/prince-of-persia-the-forgotten-sands.jpg
+- **assassin creed brotherhood** — https://store.steampowered.com/app/48190/ — local asset: /images/games/assassin-creed-brotherhood.jpg
+- **batman Arkham Knight** — https://store.steampowered.com/app/208650/ — local asset: /images/games/batman-arkham-knight.jpg
+- **Assassin’s Creed II** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/assassins-creed-ii.jpg
+- **Assassin’s Creed Revelations** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/assassins-creed-revelations.jpg
+- **Assassin’s Creed Origins** — https://store.steampowered.com/app/582160/ — local asset: /images/games/assassin-s-creed-origins.jpg
+- **Assassin’s Creed Odyssey** — https://store.steampowered.com/app/812140/ — local asset: /images/games/assassin-s-creed-odyssey.jpg
+- **Assassin’s Creed IV: Black Flag** — https://store.steampowered.com/app/242050/ — local asset: /images/games/assassin-s-creed-iv-black-flag.jpg
+- **Battlefield: Bad Company 2** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/battlefield-bad-company-2.jpg
+- **Call of Duty: Modern Warfare 2** — https://store.steampowered.com/app/10180/ — local asset: /images/games/call-of-duty-modern-warfare-2.jpg
+- **Call of Duty “MW3 remastered”** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/call-of-duty-modern-warfare-3-2011.jpg
+- **Dark Souls** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/dark-souls-remastered.jpg
+- **Dark Souls II** — https://store.steampowered.com/app/236430/ — local asset: /images/games/dark-souls-ii.jpg
+- **Kingdom Come: Deliverance** — https://store.steampowered.com/app/379430/ — local asset: /images/games/kingdom-come-deliverance.jpg
+- **Control** — https://store.steampowered.com/app/870780/ — local asset: /images/games/control.jpg
+- **God of War III** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/god-of-war-iii.jpg
+- **Bayonetta** — https://store.steampowered.com/app/460790/ — local asset: /images/games/bayonetta.jpg
+- **Ghostrunner** — https://store.steampowered.com/app/1139900/ — local asset: /images/games/ghostrunner.jpg
+- **Prince of Persia 2: The Shadow and the Flame** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/prince-of-persia-2-the-shadow-and-the-flame.jpg
+- **Prince of Persia: Warrior Within** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/prince-of-persia-warrior-within.jpg
+- **Retro World** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/retro-world.jpg
+- **WUCHANG: Fallen Feathers** — https://store.steampowered.com/app/2277560/ — local asset: /images/games/wuchang-fallen-feathers.jpg
+- **Marvel’s Spider-Man: Miles Morales** — https://store.steampowered.com/app/1817190/ — local asset: /images/games/marvel-s-spider-man-miles-morales.jpg
+- **The First Berserker: Khazan** — https://store.steampowered.com/app/2680010/ — local asset: /images/games/the-first-berserker-khazan.jpg
+- **Grand Theft Auto: Vice City** — https://store.steampowered.com/app/1546990/ — local asset: /images/games/grand-theft-auto-vice-city.jpg
+- **Grand Theft Auto: San Andreas** — https://store.steampowered.com/app/1547000/ — local asset: /images/games/grand-theft-auto-san-andreas.jpg
+- **Grand Theft Auto V** — https://store.steampowered.com/app/3240220/ — local asset: /images/games/grand-theft-auto-v.jpg
+- **Devil May Cry 5** — https://store.steampowered.com/app/601150/ — local asset: /images/games/devil-may-cry-5.jpg
+- **Blasphemous 2** — https://store.steampowered.com/app/2114740/ — local asset: /images/games/blasphemous-2.jpg
+- **Need for Speed: Most Wanted — 2005** — Local artwork supplied by the portfolio owner; original source not supplied. — local asset: /images/games/need-for-speed-most-wanted-2005.jpg
+- **forza horizon 5** — https://store.steampowered.com/app/1551360/ — local asset: /images/games/forza-horizon-5.jpg
+- **south of midnight** — https://store.steampowered.com/app/1934570/ — local asset: /images/games/south-of-midnight.jpg
