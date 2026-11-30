@@ -56,6 +56,41 @@
   }
 }
 
+/* Match the existing mobile breakpoint; desktop column geometry stays intact. */
+@media (width < 768px) {
+  .site-container,
+  .site-column-frame {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+  }
+
+  .site-container {
+    padding-inline: 16px;
+  }
+
+  .site-container .site-container {
+    padding-inline: 0;
+  }
+
+  .site-column-edges,
+  .site-column-edges::before,
+  .site-column-edges::after {
+    display: none;
+  }
+
+  .site-container .body-copy {
+    max-width: none;
+  }
+
+  /* The section container already supplies the mobile content gutter. */
+  .games-panel {
+    padding-inline: 0;
+    border-inline-width: 0;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @font-face {

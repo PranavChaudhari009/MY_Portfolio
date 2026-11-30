@@ -485,7 +485,7 @@ function GamesSection() {
   return (
     <section id="games" className="scroll-mt-16 py-4">
       <Container>
-        <div className="rounded-xl border border-border/80 bg-card/30 p-4 sm:p-5">
+        <div className="games-panel rounded-xl border border-border/80 bg-card/30 p-4 sm:p-5">
           <SectionTitle compact title="Games" subtitle="Everything I’ve played" />
           <div className="hidden grid-cols-2 gap-x-3 gap-y-4 min-[768px]:grid min-[768px]:grid-cols-6 min-[900px]:grid-cols-8">
             {GAMES.slice(0, 8).map((game) => (
@@ -595,7 +595,7 @@ function Portfolio() {
       {/* Decorative column edges, separate from the clipped particle layer. */}
       <div
         aria-hidden="true"
-        className="site-column-frame pointer-events-none absolute inset-y-0 left-1/2 z-0 -translate-x-1/2"
+        className="site-column-edges site-column-frame pointer-events-none absolute inset-y-0 left-1/2 z-0 -translate-x-1/2"
         style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, ${dark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.14)"} 0.7px, transparent 0.85px), radial-gradient(circle at 1px 1px, ${dark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.14)"} 0.7px, transparent 0.85px)`,
           backgroundSize: "2px 8px",
