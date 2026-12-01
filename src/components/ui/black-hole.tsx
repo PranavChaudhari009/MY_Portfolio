@@ -85,7 +85,7 @@ export default function BlackHole() {
   }, []);
 
   return (
-    <div className="pointer-events-none relative mb-6 h-[120px] w-full overflow-hidden bg-black sm:h-[190px]">
+    <div data-black-hole-banner className="pointer-events-none relative mb-6 h-[120px] w-full overflow-hidden bg-black sm:h-[190px]">
       <div
         aria-hidden="true"
         ref={hostRef}

@@ -17,6 +17,7 @@ import HeroIdentity from "@/components/ui/hero-identity";
 import TextEffect from "@/components/ui/text-effect";
 import BlackHole from "@/components/ui/black-hole";
 import Starfield from "@/components/ui/starfield";
+import PixelAstronaut from "@/components/ui/pixel-astronaut";
 import ProjectsGrid from "@/components/ui/projects-grid";
 import SwitchButton from "@/components/ui/switch-button";
 import GitHubContributions from "@/components/ui/github-contributions";
@@ -25,7 +26,7 @@ import photo from "@/assets/pranav.jpg.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 
 /** Swap this to change the hero portrait. */
-const PROFILE_PHOTO: string = "/pranav.jpg";
+const PROFILE_PHOTO: string = "/pranav1.jpeg";
 const RESUME_URL: string = "/Pranav-Chaudhari-Resume.pdf";
 const TWITTER_URL = "https://x.com/diplomat175";
 const RESUME_VIEW_URL =
@@ -592,6 +593,7 @@ function Portfolio() {
 
   return (
     <div className="relative isolate min-h-screen text-foreground">
+      <PixelAstronaut />
       {/* Decorative column edges, separate from the clipped particle layer. */}
       <div
         aria-hidden="true"
