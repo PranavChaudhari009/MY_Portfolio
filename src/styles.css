@@ -94,9 +94,9 @@
 @custom-variant dark (&:is(.dark *));
 
 .pixel-astronaut-layer {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   pointer-events: none;
   --astronaut-outline: #272d3d;
   --astronaut-suit: #ffffff;

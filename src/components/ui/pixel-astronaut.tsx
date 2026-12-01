@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const WIDTH = 32;
 const HEIGHT = 32;
@@ -10,8 +11,13 @@ type Point = { x: number; y: number };
 export default function PixelAstronaut() {
   const layerRef = useRef<HTMLDivElement>(null);
   const spriteRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  // Keep server rendering and the first hydration render identical.
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
+    if (!mounted) return;
     const layer = layerRef.current;
     const sprite = spriteRef.current;
     const banner = document.querySelector("[data-black-hole-banner]");
@@ -21,7 +27,6 @@ export default function PixelAstronaut() {
     let frame = 0;
     let position: Point = { x: 0, y: 0 };
     let destination = position;
-    let hasJumped = false;
     let hop: {
       start: Point;
       end: Point;
@@ -31,8 +36,21 @@ export default function PixelAstronaut() {
     } | null = null;
     let gesture: (Point & { id: number }) | null = null;
     const clamp = ({ x, y }: Point): Point => ({
-      x: Math.max(0, Math.min(x, layer.clientWidth - WIDTH)),
-      y: Math.max(0, Math.min(y, layer.clientHeight - HEIGHT)),
+      x: Math.max(
+        0,
+        Math.min(
+          x,
+          Math.min(layer.clientWidth, window.visualViewport?.width ?? window.innerWidth) - WIDTH,
+        ),
+      ),
+      y: Math.max(
+        0,
+        Math.min(
+          y,
+          Math.min(layer.clientHeight, window.visualViewport?.height ?? window.innerHeight) -
+            HEIGHT,
+        ),
+      ),
     });
     const paint = (point: Point) => {
       position = clamp(point);
@@ -42,10 +60,9 @@ export default function PixelAstronaut() {
       sprite.dataset.pose = "idle";
     };
     const placeInitially = () => {
-      const bounds = layer.getBoundingClientRect();
       const art = banner.getBoundingClientRect();
       // Empty left corner of the artwork, away from its center and right-hand clock.
-      paint({ x: art.left - bounds.left + 12, y: art.bottom - bounds.top - HEIGHT - 8 });
+      paint({ x: art.left + 12, y: art.bottom - HEIGHT - 8 });
       destination = position;
     };
     // The only travel loop. Input only changes destination; an active hop owns
@@ -100,7 +117,6 @@ export default function PixelAstronaut() {
       if (!frame) frame = requestAnimationFrame(animate);
     };
     const jump = (target: Point) => {
-      hasJumped = true;
       destination = clamp(target);
       schedule();
     };
@@ -131,20 +147,17 @@ export default function PixelAstronaut() {
         Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 8
       )
         return;
-      const bounds = layer.getBoundingClientRect();
-      // Both targets and transforms are relative to the document-positioned layer.
-      jump({ x: event.clientX - bounds.left - WIDTH / 2, y: event.clientY - bounds.top - HEIGHT });
+      // The fixed portal and pointer coordinates share the viewport origin.
+      jump({ x: event.clientX - WIDTH / 2, y: event.clientY - HEIGHT });
     };
     const resized = () => {
-      if (!hasJumped) placeInitially();
-      else {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        hop = null;
-        paint(position);
-        destination = clamp(destination);
-        schedule();
-      }
+      cancelGesture();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      hop = null;
+      paint(position);
+      destination = clamp(destination);
+      schedule();
     };
     const motionChanged = () => {
       if (!motion.matches) return;
@@ -154,28 +167,29 @@ export default function PixelAstronaut() {
     placeInitially();
     const observer = new ResizeObserver(resized);
     observer.observe(layer);
-    observer.observe(banner);
+    window.visualViewport?.addEventListener("resize", resized);
     window.addEventListener("pointerdown", down, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerup", up, { passive: true });
     window.addEventListener("pointercancel", cancelGesture, { passive: true });
-    window.addEventListener("scroll", cancelGesture, { passive: true, capture: true });
     window.addEventListener("blur", cancelGesture);
     motion.addEventListener("change", motionChanged);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.visualViewport?.removeEventListener("resize", resized);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancelGesture);
-      window.removeEventListener("scroll", cancelGesture, true);
       window.removeEventListener("blur", cancelGesture);
       motion.removeEventListener("change", motionChanged);
     };
-  }, []);
+  }, [mounted]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div ref={layerRef} className="pixel-astronaut-layer" aria-hidden="true">
       <div ref={spriteRef} className="pixel-astronaut" data-pose="idle">
         <svg width="32" height="32" viewBox="0 0 16 16" shapeRendering="crispEdges">
@@ -210,6 +224,7 @@ export default function PixelAstronaut() {
           </g>
         </svg>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

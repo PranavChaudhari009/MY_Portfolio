@@ -12,6 +12,7 @@ import { useEffect, type ReactNode, useState } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Loader } from "@/components/ui/loader";
+import { BackgroundMusicProvider } from "@/components/ui/background-music";
 
 function NotFoundComponent() {
   return (
@@ -142,8 +143,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Loader onComplete={() => setLoaded(true)} />
-      {loaded && <Outlet />}
+      <BackgroundMusicProvider>
+        <Loader onComplete={() => setLoaded(true)} />
+        {loaded && <Outlet />}
+      </BackgroundMusicProvider>
     </QueryClientProvider>
   );
 }

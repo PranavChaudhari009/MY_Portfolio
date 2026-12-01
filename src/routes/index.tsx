@@ -20,6 +20,7 @@ import Starfield from "@/components/ui/starfield";
 import PixelAstronaut from "@/components/ui/pixel-astronaut";
 import ProjectsGrid from "@/components/ui/projects-grid";
 import SwitchButton from "@/components/ui/switch-button";
+import { BackgroundMusicButton } from "@/components/ui/background-music";
 import GitHubContributions from "@/components/ui/github-contributions";
 import { GAMES, type Game } from "@/data/games";
 import photo from "@/assets/pranav.jpg.asset.json";
@@ -630,6 +631,7 @@ function Portfolio() {
             </nav>
             <div className="flex shrink-0 items-center gap-2">
               <SwitchButton showLabel={false} size="sm" />
+              <BackgroundMusicButton />
               <button
                 aria-label="Toggle menu"
                 onClick={() => setMenuOpen((v) => !v)}
