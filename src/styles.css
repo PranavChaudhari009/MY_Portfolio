@@ -93,61 +93,56 @@
 
 @custom-variant dark (&:is(.dark *));
 
-.pixel-astronaut-layer {
+.spacewalk-layer {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 40;
   pointer-events: none;
-  --astronaut-outline: #272d3d;
-  --astronaut-suit: #ffffff;
-  --astronaut-pack: #a1a1aa;
+  visibility: hidden;
 }
 
-.dark .pixel-astronaut-layer {
-  --astronaut-outline: #272d3d;
-  --astronaut-suit: #fafafa;
-  --astronaut-pack: #71717a;
-}
-
-.pixel-astronaut {
+.spacewalk-sprite {
   position: absolute;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 32px;
+  max-width: none;
+  transform-origin: center;
+  image-rendering: pixelated;
 }
 
-.astronaut-facing {
-  transform: scaleX(var(--astronaut-facing, 1));
-  transform-origin: 8px 8px;
+.spacewalk-cable {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
 }
 
-.pixel-astronaut[data-pose="tucked"] .astronaut-legs {
-  transform: translateY(-2px);
+.spacewalk-cable-line {
+  stroke: var(--foreground);
+  stroke-width: 1;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
 }
 
-.pixel-astronaut[data-pose="tucked"] .astronaut-arms {
-  transform: translateY(-2px);
+.spacewalk-ship-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.pixel-astronaut[data-pose="extended"] .astronaut-arms {
-  transform: translateY(-1px);
+.hero-photo-wrapper {
+  position: relative;
+  display: inline-block;
 }
 
-.pixel-astronaut[data-pose="bend"] .astronaut-upper,
-.pixel-astronaut[data-pose="landing"] .astronaut-upper {
-  transform: translateY(1px);
-}
-
-.pixel-astronaut[data-pose="bend"] .astronaut-legs,
-.pixel-astronaut[data-pose="landing"] .astronaut-legs {
-  transform-origin: 8px 16px;
-  transform: scaleY(0.5);
-}
-
-.pixel-astronaut[data-pose="bend"] .astronaut-arms,
-.pixel-astronaut[data-pose="landing"] .astronaut-arms {
-  transform: translateY(1px);
+.hero-photo-clip {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
 }
 
 @font-face {
@@ -356,7 +351,6 @@
   width: 72px;
   height: 72px;
   flex-shrink: 0;
-  border-radius: 12px;
 }
 .hero-name {
   min-width: 0;

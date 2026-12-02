@@ -17,7 +17,7 @@ import HeroIdentity from "@/components/ui/hero-identity";
 import TextEffect from "@/components/ui/text-effect";
 import BlackHole from "@/components/ui/black-hole";
 import Starfield from "@/components/ui/starfield";
-import PixelAstronaut from "@/components/ui/pixel-astronaut";
+import Spacewalk from "@/components/ui/spacewalk";
 import ProjectsGrid from "@/components/ui/projects-grid";
 import SwitchButton from "@/components/ui/switch-button";
 import { BackgroundMusicButton } from "@/components/ui/background-music";
@@ -591,10 +591,12 @@ function GamesSection() {
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const dark = useDarkTheme();
+  const photoRef = useRef<HTMLImageElement>(null);
+  const shipAnchorRef = useRef<HTMLSpanElement>(null);
 
   return (
-    <div className="relative isolate min-h-screen text-foreground">
-      <PixelAstronaut />
+    <div data-spacewalk-root className="relative isolate min-h-screen text-foreground">
+      <Spacewalk photoRef={photoRef} shipAnchorRef={shipAnchorRef} />
       {/* Decorative column edges, separate from the clipped particle layer. */}
       <div
         aria-hidden="true"
@@ -665,7 +667,7 @@ function Portfolio() {
         <Container>
           <BlackHole />
           <div className="w-full">
-            <HeroIdentity photo={PROFILE_PHOTO} />
+            <HeroIdentity photo={PROFILE_PHOTO} ref={photoRef} shipAnchorRef={shipAnchorRef} />
 
             <div className="mt-5 flex w-full flex-col gap-4">
               <p
