@@ -55,11 +55,13 @@ const WEEKDAY_ROWS: Record<number, string> = {
 
 /** Five intensity levels, light + dark. */
 const LEVEL_COLORS = [
-  "bg-[#EEEEEE] dark:bg-[#161616]",
-  "bg-[#CCCCCC] dark:bg-[#404040]",
-  "bg-[#999999] dark:bg-[#737373]",
-  "bg-[#555555] dark:bg-[#AAAAAA]",
-  "bg-[#111111] dark:bg-[#EEEEEE]",
+  // Zero activity: near-white fill with a crisp #b8b8b8 outline so empty
+  // squares stay visible on white/light backgrounds.
+  "bg-[#f1f1f1] shadow-[inset_0_0_0_1px_#b8b8b8] dark:bg-[#161616] dark:shadow-none",
+  "bg-[#d0d0d0] dark:bg-[#404040]",
+  "bg-[#a3a3a3] dark:bg-[#737373]",
+  "bg-[#646464] dark:bg-[#AAAAAA]",
+  "bg-[#202020] dark:bg-[#EEEEEE]",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -228,7 +230,7 @@ function ContributionGrid({
   return (
     <div>
       <div
-        className="relative h-4 font-mono text-[10px] leading-none text-muted-foreground"
+        className="relative h-4 font-mono text-[10px] leading-none text-[#404040] dark:text-muted-foreground"
         style={{ marginLeft: labelWidth }}
       >
         {months.map((month) => (
@@ -244,7 +246,7 @@ function ContributionGrid({
 
       <div className="flex gap-[6px]">
         <div
-          className="grid shrink-0 font-mono text-[10px] leading-none text-muted-foreground"
+          className="grid shrink-0 font-mono text-[10px] leading-none text-[#404040] dark:text-muted-foreground"
           style={{
             gridTemplateRows: `repeat(7, ${cellSize}px)`,
             rowGap: cellGap,
@@ -477,8 +479,8 @@ export default function GitHubContributions({
       </div>
 
       {/* Legend */}
-      <div className="mt-3 flex items-center justify-end gap-[3px] font-mono text-[10px] text-muted-foreground">
-        <span className="mr-1">Less</span>
+      <div className="mt-3 flex items-center justify-end gap-[3px] font-mono text-[10px] text-[#404040] dark:text-muted-foreground">
+        <span className="mr-1 text-[#404040] dark:text-muted-foreground">Less</span>
         {LEVEL_COLORS.map((cls, level) => (
           <span
             key={level}
@@ -487,7 +489,7 @@ export default function GitHubContributions({
             aria-hidden="true"
           />
         ))}
-        <span className="ml-1">More</span>
+        <span className="ml-1 text-[#404040] dark:text-muted-foreground">More</span>
       </div>
 
       {/* Single lightweight tooltip */}

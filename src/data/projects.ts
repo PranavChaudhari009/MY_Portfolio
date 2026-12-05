@@ -16,6 +16,7 @@ export interface Project {
   tech: ProjectTech[];
   liveUrl?: string | null;
   githubUrl: string;
+  status?: "Live" | "Building";
 }
 
 export const PROJECTS: Project[] = [
@@ -47,6 +48,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: null,
     githubUrl: "https://github.com/PranavChaudhari009/BrowseTracker-AI-.git",
+    status: "Building",
   },
   {
     slug: "predictlab",
@@ -73,6 +75,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://predictlab9.streamlit.app/",
     githubUrl: "https://github.com/PranavChaudhari009/Predict-LAB-.git",
+    status: "Live",
   },
   {
     slug: "gamerhub-api",
@@ -98,5 +101,6 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: null,
     githubUrl: "https://github.com/PranavChaudhari009/GamerHUB.git",
+    status: "Building",
   },
 ];

@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Menu,
   X,
-  Download,
   Globe,
   Twitter,
   FileText,
@@ -28,7 +27,6 @@ import resume from "@/assets/resume.pdf.asset.json";
 
 /** Swap this to change the hero portrait. */
 const PROFILE_PHOTO: string = "/pranav1.jpeg";
-const RESUME_URL: string = "/Pranav-Chaudhari-Resume.pdf";
 const TWITTER_URL = "https://x.com/diplomat175";
 const RESUME_VIEW_URL =
   "https://drive.google.com/file/d/10dMiUQ0SA0itBG18SsSBw1Lem_PmAuoX/view?usp=sharing";
@@ -290,12 +288,10 @@ function ExperienceAccordion() {
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const bullets = [
-    "Contributed to AI application development and backend engineering initiatives focused on building practical, data-driven solutions.",
-    "Worked on product testing and quality analysis to identify functional issues and improve overall software reliability.",
-    "Analyzed and processed real-world data to support intelligent analytics, automation, and AI-driven workflows.",
-    "Explored and applied modern AI/LLM concepts to develop and improve intelligent software solutions.",
-    "Contributed to automation and structured research workflows involving business and CRM-related data.",
-    "Collaborated across multiple technical initiatives, gaining hands-on experience in AI engineering, backend development, data analytics, and product improvement.",
+    "Contributed to the development of <strong>AI-driven applications</strong>, working with <strong>Python</strong>, <strong>FastAPI</strong>, <strong>PostgreSQL</strong>, and <strong>LLM-based technologies</strong>.",
+    "Implemented <strong>backend functionalities</strong>, <strong>semantic search</strong>, <strong>vector-based retrieval</strong>, and <strong>AI-powered data analysis workflows</strong>.",
+    "Conducted research on <strong>300+ companies</strong>, identifying <strong>business contacts</strong> and analyzing their <strong>HR</strong>, <strong>finance</strong>, and <strong>operational management tools</strong>.",
+    "Worked with <strong>Docker</strong>, <strong>LangChain</strong>, <strong>ChromaDB</strong>, and <strong>Gemini API</strong> to support <strong>AI application development</strong> and <strong>backend integration</strong>.",
   ];
   return (
     <div className="w-full rounded-xl border border-border/60 bg-card/70">
@@ -356,7 +352,7 @@ function ExperienceAccordion() {
                     <span aria-hidden="true" className="shrink-0 text-muted-foreground">
                       •
                     </span>
-                    <span>{bullet}</span>
+                    <span dangerouslySetInnerHTML={{ __html: bullet }} />
                   </li>
                 ))}
               </ul>
@@ -474,12 +470,11 @@ function GamesSection() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setShowAll(false);
     };
-    const lockBody = window.matchMedia("(min-width: 768px)").matches;
     const previousOverflow = document.body.style.overflow;
-    if (lockBody) document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
     return () => {
-      if (lockBody) document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [showAll]);
@@ -494,28 +489,19 @@ function GamesSection() {
               <GameCover key={game.title} game={game} />
             ))}
           </div>
-          {!showAll && (
-            <div
-              className="hide-scrollbar flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 touch-pan-x min-[768px]:hidden"
-              aria-label="Preview of games"
-            >
-              {GAMES.slice(0, 8).map((game) => (
-                <GameCover key={game.title} game={game} className="!w-[90px] shrink-0 snap-start" />
-              ))}
-            </div>
-          )}
-          {showAll && (
-            <div className="grid grid-cols-2 gap-3 min-[390px]:grid-cols-3 min-[768px]:hidden">
-              {GAMES.map((game) => (
-                <GameCover key={game.title} game={game} />
-              ))}
-            </div>
-          )}
+          <div
+            className="hide-scrollbar flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 touch-pan-x min-[768px]:hidden"
+            aria-label="Preview of games"
+          >
+            {GAMES.slice(0, 8).map((game) => (
+              <GameCover key={game.title} game={game} className="!w-[90px] shrink-0 snap-start" />
+            ))}
+          </div>
           <div className="mt-4 flex items-center justify-between gap-4 border-t border-dotted border-border pt-3">
             <p className="category-label text-muted-foreground">{GAMES.length} games · played</p>
             <button
               type="button"
-              onClick={() => setShowAll((value) => !value)}
+              onClick={() => setShowAll(true)}
               aria-expanded={showAll}
               className="ui-text rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -527,7 +513,7 @@ function GamesSection() {
       <AnimatePresence>
         {showAll && (
           <motion.div
-            className="fixed inset-0 z-[60] hidden items-center justify-center bg-background/75 p-4 backdrop-blur-sm min-[768px]:flex sm:p-6"
+            className="fixed inset-0 z-[60] items-center justify-center bg-background/75 p-4 backdrop-blur-sm sm:p-6"
             role="presentation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -684,13 +670,15 @@ function Portfolio() {
               </p>
               <div className="body-copy space-y-3">
                 <p>
-                  I build intelligent applications and scalable backend systems using Python,
-                  FastAPI, and PostgreSQL. I&apos;m particularly interested in LLMs, RAG, AI agents,
-                  and turning ideas into practical software solutions.
+                  I build intelligent applications and scalable backend systems using{" "}
+                  <strong>Python</strong>,<strong>FastAPI</strong>, and <strong>PostgreSQL</strong>.
+                  I&apos;m particularly interested in
+                  <strong>LLMs</strong>, <strong>RAG</strong>, <strong>AI agents</strong>, and
+                  turning ideas into practical software solutions.
                 </p>
                 <p>
-                  I believe in learning by building, experimenting with new technologies, and
-                  creating projects that solve real-world problems.
+                  I believe in <strong>learning by building</strong>, experimenting with new
+                  technologies, and creating projects that solve real-world problems.
                 </p>
               </div>
               <div className="w-full">
@@ -880,42 +868,7 @@ function Portfolio() {
         <section id="contact" className="scroll-mt-16 py-6">
           <Container>
             <SectionTitle title="Contact" />
-            <div className="grid gap-4 text-sm">
-              <a
-                href="mailto:chaudharipranav175@gmail.com"
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent hover:text-accent"
-              >
-                <Mail className="size-5 text-primary shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Email</p>
-                  <p className="font-medium truncate">chaudharipranav175@gmail.com</p>
-                </div>
-              </a>
-              <a
-                href="https://github.com/PranavChaudhari009"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent hover:text-accent"
-              >
-                <Github className="size-5 text-primary shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">GitHub</p>
-                  <p className="font-medium truncate">PranavChaudhari009</p>
-                </div>
-              </a>
-              <a
-                href="https://linkedin.com/in/pranavchaudhari009"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent hover:text-accent"
-              >
-                <Linkedin className="size-5 text-primary shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">LinkedIn</p>
-                  <p className="font-medium truncate">pranavchaudhari009</p>
-                </div>
-              </a>
-            </div>
+            <div className="grid gap-4 text-sm" />
           </Container>
         </section>
       </main>
@@ -923,17 +876,10 @@ function Portfolio() {
       <SectionDivider dark={dark} />
       <footer className="py-6">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4">
             <p className="text-xs text-muted-foreground">
               © {new Date().getFullYear()} Pranav Chaudhari
             </p>
-            <a
-              href={RESUME_URL}
-              download="Pranav-Chaudhari-Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-md border border-accent px-4 py-2 text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
-            >
-              <Download className="size-4" /> Download Resume (PDF)
-            </a>
           </div>
         </Container>
       </footer>
