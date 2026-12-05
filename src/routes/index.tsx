@@ -18,6 +18,7 @@ import BlackHole from "@/components/ui/black-hole";
 import Starfield from "@/components/ui/starfield";
 import Spacewalk from "@/components/ui/spacewalk";
 import ProjectsGrid from "@/components/ui/projects-grid";
+import ClosingQuote from "@/components/ui/closing-quote";
 import SwitchButton from "@/components/ui/switch-button";
 import { BackgroundMusicButton } from "@/components/ui/background-music";
 import GitHubContributions from "@/components/ui/github-contributions";
@@ -58,7 +59,6 @@ const NAV = [
   ["Skills", "skills"],
   ["Projects", "projects"],
   ["Education & Certifications", "education-certifications"],
-  ["Contact", "contact"],
 ] as const;
 
 const SKILL_CATEGORIES = [
@@ -82,6 +82,7 @@ const SKILL_CATEGORIES = [
   {
     label: "WEB & FRAMEWORKS",
     technologies: [
+      { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain" },
       {
         name: "HTML5",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
@@ -112,6 +113,14 @@ const SKILL_CATEGORIES = [
     label: "DATA SCIENCE & ML",
     technologies: [
       {
+        name: "PyTorch",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
+      },
+      {
+        name: "TensorFlow",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
+      },
+      {
         name: "NumPy",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
       },
@@ -137,6 +146,14 @@ const SKILL_CATEGORIES = [
   {
     label: "DATABASE",
     technologies: [
+      {
+        name: "MySQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "SQLite",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
+      },
       {
         name: "PostgreSQL",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
@@ -864,13 +881,9 @@ function Portfolio() {
 
         <SectionDivider dark={dark} />
 
-        {/* Contact */}
-        <section id="contact" className="scroll-mt-16 py-6">
-          <Container>
-            <SectionTitle title="Contact" />
-            <div className="grid gap-4 text-sm" />
-          </Container>
-        </section>
+        <Container>
+          <ClosingQuote />
+        </Container>
       </main>
 
       <SectionDivider dark={dark} />

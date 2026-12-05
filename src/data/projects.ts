@@ -24,10 +24,10 @@ export const PROJECTS: Project[] = [
     slug: "ai-browser-tracker",
     id: "ai-browser-tracker",
     category: "Full Stack / AI",
-    title: "AI Browser Tracker & Analytics Dashboard",
+    title: 'AskMyHistory — "your searches, remembered."',
     image: "/images/ai-browser-tracker.png",
     problem:
-      "Users lose track of their browsing history and can't easily query it with natural language.",
+      'Local-First AI Browsing Memory & Analytics — a desktop "browsing memory" app for Windows.',
     role: "Full-stack developer — designed architecture, built backend API, implemented RAG pipeline, and created the dashboard UI.",
     built: [
       "Dual-engine query router that routes natural language to PostgreSQL (exact/date/count) or ChromaDB Vector RAG (semantic/topic), synthesized by Google Gemini AI.",
@@ -37,14 +37,16 @@ export const PROJECTS: Project[] = [
     result:
       "Enabled users to query months of browsing history in seconds instead of manual scrolling.",
     tech: [
-      { name: "Python", icon: "/images/tech/python.svg" },
       { name: "FastAPI", icon: "/images/tech/fastapi.svg" },
-      { name: "PostgreSQL", icon: "/images/tech/postgresql.svg" },
+      { name: "SQLAlchemy", icon: "" },
+      { name: "SQLite", icon: "" },
       { name: "ChromaDB", icon: "/images/tech/chromadb.svg" },
-      { name: "Google Gemini AI", icon: "/images/tech/gemini.svg" },
-      { name: "React", icon: "/images/tech/react.svg" },
-      { name: "TailwindCSS", icon: "/images/tech/tailwindcss.svg" },
-      { name: "Recharts", icon: "/images/tech/recharts.svg" },
+      { name: "LangChain", icon: "" },
+      { name: "HuggingFace embeddings", icon: "" },
+      { name: "RAG", icon: "" },
+      { name: "React + Vite + Tailwind", icon: "" },
+      { name: "Tauri", icon: "" },
+      { name: "Chrome Extension MV3", icon: "" },
     ],
     liveUrl: null,
     githubUrl: "https://github.com/PranavChaudhari009/BrowseTracker-AI-.git",
@@ -57,7 +59,7 @@ export const PROJECTS: Project[] = [
     title: "PredictLab: End-to-End ML Platform",
     image: "/images/predictlab.png",
     problem:
-      "Students and practitioners need a unified way to run classification, regression, NLP, and time-series experiments without juggling notebooks.",
+      "An all-in-one interactive ML platform that brings real-world machine learning use cases to life through a clean, no-code web interface.",
     role: "Sole developer — built all model pipelines, evaluation logic, and the Streamlit interface.",
     built: [
       "Classification (Loan Approval), Regression (House Price), NLP Studio (Spam Detection, Sentiment, Fake News), Time Series (Apple Stock Direction).",
@@ -101,6 +103,5 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: null,
     githubUrl: "https://github.com/PranavChaudhari009/GamerHUB.git",
-    status: "Building",
   },
 ];

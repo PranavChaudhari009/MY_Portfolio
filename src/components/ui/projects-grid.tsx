@@ -3,68 +3,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { PROJECTS } from "@/data/projects";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Database,
-  BarChart3,
-  Table,
-  Sparkles,
-  Lock,
-  Save,
-  FileCode,
-  Cpu,
-  Brain,
-  Globe,
-  Layers,
-  Shield,
-  Rocket,
-  Palette,
-  Monitor,
-  Smartphone,
-  Wifi,
-  Server,
-  Code,
-  GitBranch,
-  Terminal,
-  Layout,
-} from "lucide-react";
-
-// Map tech names to lucide symbol icons. Symbols only — no text inside the icon.
-const TECH_ICONS: Record<string, React.ElementType> = {
-  Python: FileCode,
-  FastAPI: Server,
-  PostgreSQL: Database,
-  ChromaDB: Database,
-  "Google Gemini AI": Sparkles,
-  React: Code,
-  TailwindCSS: Palette,
-  Recharts: BarChart3,
-  "Scikit-learn": Brain,
-  Pandas: Table,
-  NumPy: Layout,
-  Streamlit: Terminal,
-  Joblib: Save,
-  SQLAlchemy: Database,
-  JWT: Lock,
-};
 
 const STATUS_STYLE: Record<string, { label: string; bg: string; text: string }> = {
   Live: { label: "Live", bg: "bg-accent", text: "text-accent-foreground" },
   Building: { label: "Building", bg: "bg-muted", text: "text-muted-foreground" },
 };
-
-function TechIcon({ tech }: { tech: (typeof PROJECTS)[number]["tech"][number] }) {
-  const Icon = TECH_ICONS[tech.name];
-  if (!Icon) return null;
-  return (
-    <span
-      title={tech.name}
-      aria-label={tech.name}
-      className="inline-flex items-center justify-center size-4 shrink-0 cursor-default"
-    >
-      <Icon className="size-3.5" />
-    </span>
-  );
-}
 
 export default function ProjectsGrid() {
   const reducedMotion = useReducedMotion() ?? false;
@@ -86,7 +29,6 @@ export default function ProjectsGrid() {
 
       <div className="projects-list">
         {PROJECTS.map((project) => {
-          const topTechs = project.tech.slice(0, 4);
           const href = `/projects/${project.slug}`;
           const status = project.status ? STATUS_STYLE[project.status] : null;
 
@@ -137,11 +79,6 @@ export default function ProjectsGrid() {
                   )}
                 </div>
                 <p className="projects-description">{project.problem}</p>
-                <div className="projects-tech">
-                  {topTechs.map((tech) => (
-                    <TechIcon key={tech.name} tech={tech} />
-                  ))}
-                </div>
               </div>
             </motion.a>
           );

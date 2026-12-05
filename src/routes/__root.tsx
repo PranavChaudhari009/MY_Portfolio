@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Loader } from "@/components/ui/loader";
 import { BackgroundMusicProvider } from "@/components/ui/background-music";
+import { Analytics } from "@vercel/analytics/react";
 
 function NotFoundComponent() {
   return (
@@ -106,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/webp", href: "/favicon.webp" },
     ],
   }),
 
@@ -146,6 +147,7 @@ function RootComponent() {
       <BackgroundMusicProvider>
         <Loader onComplete={() => setLoaded(true)} />
         {loaded && <Outlet />}
+        <Analytics />
       </BackgroundMusicProvider>
     </QueryClientProvider>
   );

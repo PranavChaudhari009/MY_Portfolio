@@ -99,17 +99,6 @@ export default function ProjectDetail() {
                 aria-label={tech.name}
                 className="flex items-center gap-1 px-3 py-1 rounded-md border border-border bg-background/30 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                {tech.icon ? (
-                  <img
-                    src={tech.icon}
-                    alt=""
-                    className="size-4"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : null}
                 {tech.name}
               </span>
             ))}
