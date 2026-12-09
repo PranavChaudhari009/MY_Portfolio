@@ -12,22 +12,6 @@ export interface Game {
 
 export const GAMES: Game[] = [
   {
-    title: "Resident Evil 2",
-    searchTitle: "Resident Evil 2",
-    steamAppId: 883710,
-    coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg",
-    sourceUrl: "https://store.steampowered.com/app/883710/",
-    status: "verified",
-  },
-  {
-    title: "Black Myth: Wukong",
-    searchTitle: "Black Myth: Wukong",
-    steamAppId: 2358720,
-    coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900.jpg",
-    sourceUrl: "https://store.steampowered.com/app/2358720/",
-    status: "verified",
-  },
-  {
     title: "Sekiro: Shadows Die Twice",
     searchTitle: "Sekiro: Shadows Die Twice",
     steamAppId: 814380,
@@ -49,14 +33,6 @@ export const GAMES: Game[] = [
     steamAppId: 1627720,
     coverUrl: "/images/games/lies-of-p.jpg",
     sourceUrl: "https://store.steampowered.com/app/1627720/",
-    status: "verified",
-  },
-  {
-    title: "expedition 33",
-    searchTitle: "Clair Obscur: Expedition 33",
-    steamAppId: 1903340,
-    coverUrl: "/images/games/expedition-33.jpg",
-    sourceUrl: "https://store.steampowered.com/app/1903340/",
     status: "verified",
   },
   {
@@ -341,6 +317,22 @@ export const GAMES: Game[] = [
     steamAppId: 1934570,
     coverUrl: "/images/games/south-of-midnight.jpg",
     sourceUrl: "https://store.steampowered.com/app/1934570/",
+    status: "verified",
+  },
+  {
+    title: "Resident Evil 2",
+    searchTitle: "Resident Evil 2",
+    steamAppId: 883710,
+    coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg",
+    sourceUrl: "https://store.steampowered.com/app/883710/",
+    status: "verified",
+  },
+  {
+    title: "Black Myth: Wukong",
+    searchTitle: "Black Myth: Wukong",
+    steamAppId: 2358720,
+    coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900.jpg",
+    sourceUrl: "https://store.steampowered.com/app/2358720/",
     status: "verified",
   },
 ];

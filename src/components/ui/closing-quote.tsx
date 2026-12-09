@@ -39,7 +39,6 @@ export default function ClosingQuote() {
       </blockquote>
       <figcaption className="mt-5 flex items-center justify-center gap-3 text-xs text-muted-foreground">
         <span aria-hidden="true" className="h-px w-6 shrink-0 bg-border" />
-        <span>Gustave · Clair Obscur: Expedition 33</span>
         <span aria-hidden="true" className="h-px w-6 shrink-0 bg-border" />
       </figcaption>
       {count !== null && (

@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
     id: "ai-browser-tracker",
     category: "Full Stack / AI",
     title: 'AskMyHistory — "your searches, remembered."',
-    image: "/images/ai-browser-tracker.png",
+    image: "/images/askmyhistory.png",
     problem:
       'Local-First AI Browsing Memory & Analytics — a desktop "browsing memory" app for Windows.',
     role: "Full-stack developer — designed architecture, built backend API, implemented RAG pipeline, and created the dashboard UI.",
@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
     title: "GamerHUB API",
     image: "/images/gamerhub-api.png",
     problem:
-      "Need a robust REST API for game discovery, reviews, and user management with proper authentication.",
+      "REST API for game discovery, reviews, and user management, with JWT authentication.",
     role: "Backend developer — built the complete REST API with authentication and documentation.",
     built: [
       "Game discovery endpoints",
