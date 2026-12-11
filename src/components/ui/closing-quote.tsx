@@ -33,7 +33,7 @@ export default function ClosingQuote() {
   }, []);
   return (
     <figure className="mx-auto py-12 text-center text-foreground">
-      <blockquote className="mx-auto max-w-[50ch] text-base italic leading-relaxed sm:text-lg">
+      <blockquote className="mx-auto max-w-[50ch] text-xs italic leading-relaxed text-muted-foreground sm:text-sm">
         “You know, hobbies don't always have to be useful. I'm enjoying the uselessness of today,
         and readying my usefulness for tomorrow.”
       </blockquote>
