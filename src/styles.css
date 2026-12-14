@@ -407,6 +407,20 @@
   display: block;
 }
 
+.projects-image-wrap.projects-image-wrap--logo {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  background: #fff;
+}
+
+.projects-image-wrap--logo .projects-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .projects-body {
   display: flex;
   flex-direction: column;

@@ -46,7 +46,9 @@ export default function ProjectsGrid() {
               whileInView={reducedMotion ? {} : { opacity: 1, y: 0 }}
               initial={reducedMotion ? {} : { opacity: 0, y: 8 }}
             >
-              <div className="projects-image-wrap relative">
+              <div
+                className={`projects-image-wrap relative${project.id === "ai-browser-tracker" ? " projects-image-wrap--logo" : ""}`}
+              >
                 <img
                   src={project.image}
                   alt={`${project.title} screenshot`}

@@ -24,8 +24,8 @@ export const PROJECTS: Project[] = [
     slug: "ai-browser-tracker",
     id: "ai-browser-tracker",
     category: "Full Stack / AI",
-    title: 'AskMyHistory — "your searches, remembered."',
-    image: "/images/askmyhistory.png",
+    title: 'SearchSage — "your searches, remembered."',
+    image: "/images/searchsage.png",
     problem:
       'Local-First AI Browsing Memory & Analytics — a desktop "browsing memory" app for Windows.',
     role: "Full-stack developer — designed architecture, built backend API, implemented RAG pipeline, and created the dashboard UI.",
@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
       { name: "Chrome Extension MV3", icon: "" },
     ],
     liveUrl: null,
-    githubUrl: "https://github.com/PranavChaudhari009/BrowseTracker-AI-.git",
+    githubUrl: "https://github.com/PranavChaudhari009/SearchSage",
     status: "Building",
   },
   {

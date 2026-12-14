@@ -312,46 +312,57 @@ function ExperienceAccordion() {
   ];
   return (
     <div className="w-full rounded-xl border border-border/60 bg-card/70">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-4 rounded-xl p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6"
-        aria-expanded={open}
-        aria-controls="crelon-experience-details"
-      >
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-xl font-semibold text-foreground sm:size-[60px]">
-          C
-        </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-[22px] font-bold leading-tight text-foreground">Crelon</h3>
-          <p className="mt-1 text-[17px] font-medium leading-snug text-foreground/90">
-            AI/ML Intern
-          </p>
-          <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground">
-            Vadodara · Remote
-          </p>
-          <p className="mt-1 text-sm font-medium leading-relaxed text-muted-foreground sm:hidden">
-            Jul 2026 – Sep 2026
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-3">
-          <span className="hidden text-sm font-medium text-muted-foreground sm:block">
-            Jul 2026 – Sep 2026
-          </span>
-          <svg
-            className={`size-4 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </div>
-      </button>
+      <div className="flex items-center">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="flex min-w-0 flex-1 items-center gap-4 rounded-xl p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6"
+          aria-expanded={open}
+          aria-controls="crelon-experience-details"
+        >
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-xl font-semibold text-foreground sm:size-[60px]">
+            C
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[22px] font-bold leading-tight text-foreground">Crelon</h3>
+            <p className="mt-1 text-[17px] font-medium leading-snug text-foreground/90">
+              AI/ML Intern
+            </p>
+            <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground">
+              Vadodara · Remote
+            </p>
+            <p className="mt-1 text-sm font-medium leading-relaxed text-muted-foreground sm:hidden">
+              Jul 2026 – Sep 2026
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="hidden text-sm font-medium text-muted-foreground sm:block">
+              Jul 2026 – Sep 2026
+            </span>
+            <svg
+              className={`size-4 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </button>
+        <a
+          href="https://www.crelon.co/verify/ed9f6d279810e1a40bb4490ccb12d9aa"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Verify Crelon internship (opens in a new tab)"
+          className="mr-4 inline-block shrink-0 rounded-sm text-sm text-muted-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:mr-6"
+        >
+          Verify
+        </a>
+      </div>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
