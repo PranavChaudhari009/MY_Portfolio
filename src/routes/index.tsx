@@ -41,14 +41,20 @@ export const Route = createFileRoute("/")({
         content:
           "Portfolio of Pranav Chaudhari, B.Tech AI & ML student at Parul University — Python, FastAPI, machine learning and backend engineering projects.",
       },
-      { property: "og:title", content: "Pranav Chaudhari — AI/ML Developer & Backend Engineer" },
+      { property: "og:title", content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer" },
       {
         property: "og:description",
         content:
-          "AI/ML intern at Crelon. Building intelligent browser analytics, RAG systems and end-to-end ML platforms with Python and FastAPI.",
+          "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML platforms with Python and FastAPI.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://itspranaw.me/" },
+      { property: "og:image", content: "https://itspranaw.me/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer" },
+      { name: "twitter:description",
+        content: "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML applications." },
+      { name: "twitter:image", content: "https://itspranaw.me/og-image.png" },
     ],
   }),
   component: Portfolio,
