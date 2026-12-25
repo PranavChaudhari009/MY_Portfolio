@@ -1,16 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ExternalLink,
-  Menu,
-  X,
-  Globe,
-  Twitter,
-  FileText,
-} from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Github, Linkedin, Mail, Menu, X, Twitter, FileText } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import HeroIdentity from "@/components/ui/hero-identity";
 import TextEffect from "@/components/ui/text-effect";
@@ -23,8 +13,7 @@ import SwitchButton from "@/components/ui/switch-button";
 import { BackgroundMusicButton } from "@/components/ui/background-music";
 import GitHubContributions from "@/components/ui/github-contributions";
 import { GAMES, type Game } from "@/data/games";
-import photo from "@/assets/pranav.jpg.asset.json";
-import resume from "@/assets/resume.pdf.asset.json";
+
 
 /** Swap this to change the hero portrait. */
 const PROFILE_PHOTO: string = "/pranav1.jpeg";
@@ -32,33 +21,73 @@ const TWITTER_URL = "https://x.com/diplomat175";
 const RESUME_VIEW_URL =
   "https://drive.google.com/file/d/10dMiUQ0SA0itBG18SsSBw1Lem_PmAuoX/view?usp=sharing";
 
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pranav Chaudhari — AI/ML Developer & Backend Engineer" },
+      {
+        title: "Pranav Chaudhari | AI/ML Developer & Backend Engineer",
+      },
       {
         name: "description",
         content:
-          "Portfolio of Pranav Chaudhari, B.Tech AI & ML student at Parul University — Python, FastAPI, machine learning and backend engineering projects.",
+          "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML applications with Python and FastAPI.",
       },
-      { property: "og:title", content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer" },
+
+      // Open Graph — X, LinkedIn, Facebook previews
+      {
+        property: "og:title",
+        content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer",
+      },
       {
         property: "og:description",
         content:
-          "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML platforms with Python and FastAPI.",
+          "Design. Code. Ship. Explore my projects, skills and journey as an AI/ML developer.",
       },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://itspranaw.me/" },
-      { property: "og:image", content: "https://www.itspranaw.me/og-image.png" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer" },
-      { name: "twitter:description",
-        content: "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML applications." },
-      { name: "twitter:image", content: "https://www.itspranaw.me/og-image.png" },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "https://www.itspranaw.me/",
+      },
+      {
+        property: "og:image",
+        content: "https://www.itspranaw.me/og-image.png",
+      },
+      {
+        property: "og:image:width",
+        content: "1200",
+      },
+      {
+        property: "og:image:height",
+        content: "630",
+      },
+
+      // X / Twitter preview
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "Pranav Chaudhari | AI/ML Developer & Backend Engineer",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "AI/ML developer building intelligent browser analytics, RAG systems and end-to-end ML applications.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://www.itspranaw.me/og-image.png",
+      },
     ],
   }),
   component: Portfolio,
 });
+
 
 const NAV = [
   ["Experience", "experience"],
@@ -192,7 +221,13 @@ const CERTS = [
 ];
 
 function useDarkTheme() {
-  const [dark, setDark] = useState(true);
+  // Read the current theme on the first render to avoid a light/dark flash.
+  const [dark, setDark] = useState(() =>
+    typeof document === "undefined"
+      ? true
+      : document.documentElement.classList.contains("dark"),
+  );
+
   useEffect(() => {
     const root = document.documentElement;
     const read = () => {
@@ -209,6 +244,7 @@ function useDarkTheme() {
     observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     return () => observer.disconnect();
   }, []);
+
   return dark;
 }
 
@@ -242,7 +278,6 @@ function TechBadge({ tech }: { tech: { name: string; icon: string } }) {
 
   return (
     <motion.div
-      key={tech.name}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       {...inViewProps}
@@ -280,17 +315,13 @@ function TechBadge({ tech }: { tech: { name: string; icon: string } }) {
 }
 
 function TechnicalSkills() {
-  const reducedMotion = useReducedMotion();
-
   return (
     <section className="py-20">
-      {/* Section Header */}
       <SectionTitle
         title="Technical Skills"
         subtitle="A collection of technologies and tools I've worked with throughout my journey as a developer."
       />
 
-      {/* Category Groups */}
       <div className="grid grid-cols-1 gap-[28px]">
         {SKILL_CATEGORIES.map((category) => (
           <div key={category.label}>
@@ -307,24 +338,43 @@ function TechnicalSkills() {
   );
 }
 
+const EXPERIENCE_BULLETS: ReactNode[] = [
+  <>
+    Contributed to the development of <strong>AI-driven applications</strong>, working with{" "}
+    <strong>Python</strong>, <strong>FastAPI</strong>, <strong>PostgreSQL</strong>, and{" "}
+    <strong>LLM-based technologies</strong>.
+  </>,
+  <>
+    Implemented <strong>backend functionalities</strong>, <strong>semantic search</strong>,{" "}
+    <strong>vector-based retrieval</strong>, and <strong>AI-powered data analysis workflows</strong>.
+  </>,
+  <>
+    Conducted research on <strong>300+ companies</strong>, identifying <strong>business contacts</strong>{" "}
+    and analyzing their <strong>HR</strong>, <strong>finance</strong>, and{" "}
+    <strong>operational management tools</strong>.
+  </>,
+  <>
+    Worked with <strong>Docker</strong>, <strong>LangChain</strong>, <strong>ChromaDB</strong>, and{" "}
+    <strong>Gemini API</strong> to support <strong>AI application development</strong> and{" "}
+    <strong>backend integration</strong>.
+  </>,
+];
+
+const EXPERIENCE_DETAILS_ID = "crelon-experience-details";
+
 function ExperienceAccordion() {
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
-  const bullets = [
-    "Contributed to the development of <strong>AI-driven applications</strong>, working with <strong>Python</strong>, <strong>FastAPI</strong>, <strong>PostgreSQL</strong>, and <strong>LLM-based technologies</strong>.",
-    "Implemented <strong>backend functionalities</strong>, <strong>semantic search</strong>, <strong>vector-based retrieval</strong>, and <strong>AI-powered data analysis workflows</strong>.",
-    "Conducted research on <strong>300+ companies</strong>, identifying <strong>business contacts</strong> and analyzing their <strong>HR</strong>, <strong>finance</strong>, and <strong>operational management tools</strong>.",
-    "Worked with <strong>Docker</strong>, <strong>LangChain</strong>, <strong>ChromaDB</strong>, and <strong>Gemini API</strong> to support <strong>AI application development</strong> and <strong>backend integration</strong>.",
-  ];
+
   return (
     <div className="w-full rounded-xl border border-border/60 bg-card/70">
       <div className="flex items-center">
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((v) => !v)}
           className="flex min-w-0 flex-1 items-center gap-4 rounded-xl p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6"
           aria-expanded={open}
-          aria-controls="crelon-experience-details"
+          aria-controls={open ? EXPERIENCE_DETAILS_ID : undefined}
         >
           <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-xl font-semibold text-foreground sm:size-[60px]">
             C
@@ -372,7 +422,7 @@ function ExperienceAccordion() {
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
-            id="crelon-experience-details"
+            id={EXPERIENCE_DETAILS_ID}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -381,12 +431,12 @@ function ExperienceAccordion() {
           >
             <div className="px-4 pb-4 sm:pb-6 sm:pl-[100px] sm:pr-6">
               <ul className="body-copy space-y-3" style={{ lineHeight: 1.65 }}>
-                {bullets.map((bullet, i) => (
+                {EXPERIENCE_BULLETS.map((bullet, i) => (
                   <li key={i} className="flex gap-2">
                     <span aria-hidden="true" className="shrink-0 text-muted-foreground">
                       •
                     </span>
-                    <span dangerouslySetInnerHTML={{ __html: bullet }} />
+                    <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
@@ -402,45 +452,7 @@ function ProjectsSection() {
   return <ProjectsGrid />;
 }
 
-function SkillMarquee({
-  groups = [],
-  gap = 24,
-  className = "",
-  children,
-}: {
-  groups?: { group: string; items?: string[] }[];
-  gap?: number;
-  className?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className={`hide-scrollbar overflow-x-auto ${className}`}>
-      <div className="flex gap-6 pb-4" style={{ gap: `${gap}px`, width: "max-content" }}>
-        {groups.map((g) => (
-          <div
-            key={g.group}
-            className="flex-shrink-0 rounded-xl border border-border bg-card p-5 min-w-[280px] max-w-[380px]"
-          >
-            <h3 className="text-xs uppercase tracking-widest text-accent mb-3">{g.group}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {g.items?.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-md border border-border bg-secondary px-3 py-1.5 text-xs text-foreground transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Container({ children, className }: { children: React.ReactNode; className?: string }) {
+function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={`site-container ${className ?? ""}`}>{children}</div>;
 }
 
@@ -498,6 +510,7 @@ function GameCover({ game, className = "" }: { game: Game; className?: string })
 
 function GamesSection() {
   const [showAll, setShowAll] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!showAll) return;
@@ -507,6 +520,8 @@ function GamesSection() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
+    // Move focus into the dialog so keyboard users land inside it.
+    closeButtonRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
@@ -539,7 +554,7 @@ function GamesSection() {
               aria-expanded={showAll}
               className="ui-text rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              {showAll ? "Show less" : "View all"}
+              View all
             </button>
           </div>
         </div>
@@ -547,7 +562,7 @@ function GamesSection() {
       <AnimatePresence>
         {showAll && (
           <motion.div
-            className="fixed inset-0 z-[60] items-center justify-center bg-background/75 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/75 p-4 backdrop-blur-sm sm:p-6"
             role="presentation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -576,6 +591,7 @@ function GamesSection() {
                   </p>
                 </div>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   aria-label="Close games window"
                   onClick={() => setShowAll(false)}
@@ -608,11 +624,19 @@ function GamesSection() {
   );
 }
 
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://github.com/PranavChaudhari009", icon: Github, external: true },
+  { label: "LinkedIn", href: "https://linkedin.com/in/pranavchaudhari009", icon: Linkedin, external: true },
+  { label: "Twitter", href: TWITTER_URL, icon: Twitter, external: true },
+  { label: "Gmail", href: "mailto:chaudharipranav175@gmail.com", icon: Mail, external: false },
+  { label: "Résumé", href: RESUME_VIEW_URL, icon: FileText, external: true },
+];
+
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const dark = useDarkTheme();
-  const photoRef = useRef<HTMLImageElement>(null);
-  const shipAnchorRef = useRef<HTMLSpanElement>(null);
+  const photoRef = useRef<HTMLImageElement>(null!);
+  const shipAnchorRef = useRef<HTMLSpanElement>(null!);
 
   return (
     <div data-spacewalk-root className="relative isolate min-h-screen text-foreground">
@@ -628,7 +652,7 @@ function Portfolio() {
           backgroundRepeat: "repeat-y",
         }}
       />
-      {/* Space Background */}
+      {/* Space background */}
       <div
         aria-hidden="true"
         className="site-column-frame pointer-events-none fixed inset-y-0 left-1/2 -z-10 -translate-x-1/2 overflow-hidden"
@@ -655,7 +679,10 @@ function Portfolio() {
               <SwitchButton showLabel={false} size="sm" />
               <BackgroundMusicButton />
               <button
+                type="button"
                 aria-label="Toggle menu"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav"
                 onClick={() => setMenuOpen((v) => !v)}
                 className="rounded-md border border-border p-2 text-muted-foreground lg:hidden"
               >
@@ -665,7 +692,10 @@ function Portfolio() {
           </div>
         </Container>
         {menuOpen && (
-          <nav className="grid gap-1 border-t border-border bg-bg/95 py-4 backdrop-blur-xl lg:hidden">
+          <nav
+            id="mobile-nav"
+            className="grid gap-1 border-t border-border bg-bg/95 py-4 backdrop-blur-xl lg:hidden"
+          >
             <Container>
               {NAV.map(([label, id]) => (
                 <a
@@ -705,8 +735,8 @@ function Portfolio() {
               <div className="body-copy space-y-3">
                 <p>
                   I build intelligent applications and scalable backend systems using{" "}
-                  <strong>Python</strong>,<strong>FastAPI</strong>, and <strong>PostgreSQL</strong>.
-                  I&apos;m particularly interested in
+                  <strong>Python</strong>, <strong>FastAPI</strong>, and <strong>PostgreSQL</strong>.
+                  I&apos;m particularly interested in{" "}
                   <strong>LLMs</strong>, <strong>RAG</strong>, <strong>AI agents</strong>, and
                   turning ideas into practical software solutions.
                 </p>
@@ -720,49 +750,14 @@ function Portfolio() {
                   Here are my <span className="font-semibold text-foreground">socials</span>
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {[
-                    {
-                      label: "GitHub",
-                      href: "https://github.com/PranavChaudhari009",
-                      icon: Github,
-                      external: true,
-                    },
-                    {
-                      label: "LinkedIn",
-                      href: "https://linkedin.com/in/pranavchaudhari009",
-                      icon: Linkedin,
-                      external: true,
-                    },
-                    {
-                      label: "Twitter",
-                      href: TWITTER_URL ?? undefined,
-                      icon: Twitter,
-                      external: true,
-                    },
-                    {
-                      label: "Gmail",
-                      href: "mailto:chaudharipranav175@gmail.com",
-                      icon: Mail,
-                      external: false,
-                    },
-                    {
-                      label: "Résumé",
-                      href: RESUME_VIEW_URL,
-                      icon: FileText,
-                      external: true,
-                    },
-                  ].map(({ label, href, icon: Icon, external }) => (
+                  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
                     <a
                       key={label}
                       href={href}
-                      target={external && href ? "_blank" : undefined}
-                      rel={external && href ? "noopener noreferrer" : undefined}
-                      aria-label={href ? label : `${label} URL not configured`}
-                      aria-disabled={!href}
-                      onClick={(event) => {
-                        if (!href) event.preventDefault();
-                      }}
-                      className={`inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${!href ? "cursor-not-allowed opacity-50" : ""}`}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      aria-label={label}
+                      className="inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       <Icon className="size-4" aria-hidden="true" />
                       {label}
@@ -821,11 +816,13 @@ function Portfolio() {
             <SectionTitle title="Education & Certifications" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <article
-                aria-label="Education"
+                aria-labelledby="education-heading"
                 className="min-w-0 rounded-xl border border-border p-1"
               >
                 <div className="h-full rounded-lg border border-border/50 bg-card p-5 sm:p-6">
-                  <h3 className="card-title">Parul University</h3>
+                  <h3 id="education-heading" className="card-title">
+                    Parul University
+                  </h3>
                   <p className="mt-2 text-sm text-muted-foreground">2024 – 2028</p>
                   <div className="my-5">
                     <SectionDivider dark={dark} />
