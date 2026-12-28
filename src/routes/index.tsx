@@ -10,6 +10,7 @@ import Spacewalk from "@/components/ui/spacewalk";
 import ProjectsGrid from "@/components/ui/projects-grid";
 import ClosingQuote from "@/components/ui/closing-quote";
 import SwitchButton from "@/components/ui/switch-button";
+import SpotlightNavbar from "@/components/ui/spotlight-navbar";
 import { BackgroundMusicButton } from "@/components/ui/background-music";
 import GitHubContributions from "@/components/ui/github-contributions";
 import { GAMES, type Game } from "@/data/games";
@@ -663,18 +664,12 @@ function Portfolio() {
       {/* Nav */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-xl">
         <Container>
-          <div className="flex h-12 items-center justify-between gap-4">
-            <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
-              {NAV.map(([label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="ui-text text-muted-foreground transition-colors hover:text-accent"
-                >
-                  {label}
-                </a>
-              ))}
-            </nav>
+          <div className="relative flex h-12 items-center justify-between gap-4">
+            <SpotlightNavbar
+              items={NAV.map(([label, id]) => ({ label, href: `#${id}` }))}
+              className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:flex"
+              onItemClick={() => setMenuOpen(false)}
+            />
             <div className="flex shrink-0 items-center gap-2">
               <SwitchButton showLabel={false} size="sm" />
               <BackgroundMusicButton />

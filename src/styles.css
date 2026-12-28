@@ -694,3 +694,32 @@
     opacity: 1;
   }
 }
+
+/* Spotlight Navigation Bar */
+.spotlight-nav-bg {
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--glow-neon);
+}
+
+.glass-border {
+  border-color: var(--border);
+}
+
+.spotlight-nav-shadow {
+  box-shadow: 0 4px 20px -4px color-mix(in srgb, var(--foreground), transparent 80%);
+}
+
+.spotlight-nav {
+  --spotlight-x: 50%;
+  --ambience-x: 50%;
+  --spotlight-color: rgba(0, 0, 0, 0.08);
+  --ambience-color: rgba(0, 0, 0, 0.8);
+}
+
+.dark .spotlight-nav {
+  --spotlight-color: rgba(255, 255, 255, 0.15);
+  --ambience-color: rgba(255, 255, 255, 1);
+}
