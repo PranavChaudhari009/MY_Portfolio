@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { Github, Linkedin, Mail, Menu, X, Twitter, FileText } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import HeroIdentity from "@/components/ui/hero-identity";
@@ -635,9 +636,16 @@ const SOCIAL_LINKS = [
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const dark = useDarkTheme();
   const photoRef = useRef<HTMLImageElement>(null!);
   const shipAnchorRef = useRef<HTMLSpanElement>(null!);
+
+  const copyEmail = (email: string) => {
+    navigator.clipboard.writeText(email);
+    setCopiedEmail(email);
+    setTimeout(() => setCopiedEmail(null), 2000);
+  };
 
   return (
     <div data-spacewalk-root className="relative isolate min-h-screen text-foreground">
@@ -745,19 +753,33 @@ function Portfolio() {
                   Here are my <span className="font-semibold text-foreground">socials</span>
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      aria-label={label}
-                      className="inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      {label}
-                    </a>
-                  ))}
+                  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => {
+                    const isGmail = label === "Gmail";
+                    const isCopied = copiedEmail === href.replace("mailto:", "");
+                    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                      if (isGmail) {
+                        e.preventDefault();
+                        copyEmail(href.replace("mailto:", ""));
+                      }
+                    };
+                    return (
+                      <a
+                        key={label}
+                        href={href}
+                        target={external && !isGmail ? "_blank" : undefined}
+                        rel={external && !isGmail ? "noopener noreferrer" : undefined}
+                        aria-label={label}
+                        onClick={isGmail ? handleClick : undefined}
+                        className={cn(
+                          "inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                          isCopied && "bg-accent text-accent-foreground border-accent",
+                        )}
+                      >
+                        <Icon className={cn("size-4", isCopied && "text-accent-foreground")} />
+                        {isCopied ? "Copied!" : label}
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
