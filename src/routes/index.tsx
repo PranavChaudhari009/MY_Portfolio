@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
 import { Github, Linkedin, Mail, Menu, X, Twitter, FileText } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import HeroIdentity from "@/components/ui/hero-identity";
@@ -8,6 +7,7 @@ import TextEffect from "@/components/ui/text-effect";
 import BlackHole from "@/components/ui/black-hole";
 import Starfield from "@/components/ui/starfield";
 import Spacewalk from "@/components/ui/spacewalk";
+import IndiaClock from "@/components/ui/india-clock";
 import ProjectsGrid from "@/components/ui/projects-grid";
 import ClosingQuote from "@/components/ui/closing-quote";
 import SwitchButton from "@/components/ui/switch-button";
@@ -15,7 +15,6 @@ import SpotlightNavbar from "@/components/ui/spotlight-navbar";
 import { BackgroundMusicButton } from "@/components/ui/background-music";
 import GitHubContributions from "@/components/ui/github-contributions";
 import { GAMES, type Game } from "@/data/games";
-
 
 /** Swap this to change the hero portrait. */
 const PROFILE_PHOTO: string = "/pranav1.jpeg";
@@ -223,7 +222,6 @@ const CERTS = [
 ];
 
 function useDarkTheme() {
-  // Read the current theme on the first render to avoid a light/dark flash.
   const [dark, setDark] = useState(() =>
     typeof document === "undefined"
       ? true
@@ -522,7 +520,6 @@ function GamesSection() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
-    // Move focus into the dialog so keyboard users land inside it.
     closeButtonRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -560,68 +557,68 @@ function GamesSection() {
             </button>
           </div>
         </div>
-      </Container>
-      <AnimatePresence>
-        {showAll && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/75 p-4 backdrop-blur-sm sm:p-6"
-            role="presentation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setShowAll(false);
-            }}
-          >
+        <AnimatePresence>
+          {showAll && (
             <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="games-dialog-title"
-              className="w-full max-w-[760px] overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[60] flex items-center justify-center bg-background/75 p-4 sm:p-6 backdrop-blur-sm"
+              role="presentation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setShowAll(false);
+              }}
             >
-              <div className="flex items-center justify-between gap-4 border-b border-dotted border-border px-4 py-3 sm:px-5">
-                <div>
-                  <h3 id="games-dialog-title" className="card-title">
-                    Games
-                  </h3>
-                  <p className="category-label mt-0.5 text-muted-foreground">
-                    {GAMES.length} games · played
-                  </p>
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="games-dialog-title"
+                className="w-full max-w-[760px] overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="flex items-center justify-between gap-4 border-b border-dotted border-border px-4 py-3 sm:px-5">
+                  <div>
+                    <h3 id="games-dialog-title" className="card-title">
+                      Games
+                    </h3>
+                    <p className="category-label mt-0 text-muted-foreground">
+                      {GAMES.length} games · played
+                    </p>
+                  </div>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    aria-label="Close games window"
+                    onClick={() => setShowAll(false)}
+                    className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <X className="size-4" />
+                  </button>
                 </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  aria-label="Close games window"
-                  onClick={() => setShowAll(false)}
-                  className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-              <div className="hide-scrollbar max-h-[min(70vh,560px)] overflow-y-auto p-4 sm:p-5">
-                <div className="grid grid-cols-2 gap-x-3 gap-y-4 min-[500px]:grid-cols-3 min-[640px]:grid-cols-4 min-[768px]:grid-cols-6 min-[900px]:grid-cols-8">
-                  {GAMES.map((game) => (
-                    <GameCover key={game.title} game={game} />
-                  ))}
+                <div className="hide-scrollbar max-h-[min(70vh,560px)] overflow-y-auto p-4 sm:p-5">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-4 min-[500px]:grid-cols-3 min-[640px]:grid-cols-4 min-[768px]:grid-cols-6 min-[900px]:grid-cols-8">
+                    {GAMES.map((game) => (
+                      <GameCover key={game.title} game={game} />
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="flex justify-end border-t border-dotted border-border px-4 py-3 sm:px-5">
-                <button
-                  type="button"
-                  onClick={() => setShowAll(false)}
-                  className="ui-text rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  Show less
-                </button>
-              </div>
+                <div className="flex justify-end border-t border-dotted border-border px-4 py-3 sm:px-5">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll(false)}
+                    className="ui-text rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    Show less
+                  </button>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </Container>
     </section>
   );
 }
@@ -636,16 +633,9 @@ const SOCIAL_LINKS = [
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const dark = useDarkTheme();
   const photoRef = useRef<HTMLImageElement>(null!);
   const shipAnchorRef = useRef<HTMLSpanElement>(null!);
-
-  const copyEmail = (email: string) => {
-    navigator.clipboard.writeText(email);
-    setCopiedEmail(email);
-    setTimeout(() => setCopiedEmail(null), 2000);
-  };
 
   return (
     <div data-spacewalk-root className="relative isolate min-h-screen text-foreground">
@@ -738,7 +728,8 @@ function Portfolio() {
               <div className="body-copy space-y-3">
                 <p>
                   I build intelligent applications and scalable backend systems using{" "}
-                  <strong>Python</strong>, <strong>FastAPI</strong>, and <strong>PostgreSQL</strong>.
+                  <strong>Python</strong>, <strong>FastAPI</strong>, and{" "}
+                  <strong>PostgreSQL</strong>.
                   I&apos;m particularly interested in{" "}
                   <strong>LLMs</strong>, <strong>RAG</strong>, <strong>AI agents</strong>, and
                   turning ideas into practical software solutions.
@@ -753,33 +744,19 @@ function Portfolio() {
                   Here are my <span className="font-semibold text-foreground">socials</span>
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => {
-                    const isGmail = label === "Gmail";
-                    const isCopied = copiedEmail === href.replace("mailto:", "");
-                    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-                      if (isGmail) {
-                        e.preventDefault();
-                        copyEmail(href.replace("mailto:", ""));
-                      }
-                    };
-                    return (
-                      <a
-                        key={label}
-                        href={href}
-                        target={external && !isGmail ? "_blank" : undefined}
-                        rel={external && !isGmail ? "noopener noreferrer" : undefined}
-                        aria-label={label}
-                        onClick={isGmail ? handleClick : undefined}
-                        className={cn(
-                          "inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                          isCopied && "bg-accent text-accent-foreground border-accent",
-                        )}
-                      >
-                        <Icon className={cn("size-4", isCopied && "text-accent-foreground")} />
-                        {isCopied ? "Copied!" : label}
-                      </a>
-                    );
-                  })}
+                  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      aria-label={label}
+                      className="inline-flex h-9 items-center gap-2 rounded-[6px] border border-zinc-800 bg-[#0a0a0a] px-3 text-sm font-medium text-zinc-400 transition-colors hover:border-zinc-600 hover:bg-[#171717] hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      <Icon className="size-4" aria-hidden="true" />
+                      {label}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -819,11 +796,9 @@ function Portfolio() {
         <SectionDivider dark={dark} />
 
         {/* GitHub Contributions */}
-        <section id="github-contributions" className="scroll-mt-16 py-6">
-          <Container>
-            <GitHubContributions username="PranavChaudhari009" />
-          </Container>
-        </section>
+        <Container>
+          <GitHubContributions username="PranavChaudhari009" />
+        </Container>
 
         <SectionDivider dark={dark} />
 
@@ -872,7 +847,7 @@ function Portfolio() {
                   <h3 id="certifications-heading" className="card-title">
                     Certifications
                   </h3>
-                  <div className="mt-5">
+                  <div className="my-5">
                     <SectionDivider dark={dark} />
                   </div>
                   <ul>
@@ -881,10 +856,7 @@ function Portfolio() {
                         {i > 0 && <SectionDivider dark={dark} />}
                         <div className="py-4">
                           <h4 className="card-title">
-                            {cert.title}{" "}
-                            <span className="font-normal text-muted-foreground">
-                              ({cert.issuer})
-                            </span>
+                            {cert.title} <span className="font-normal text-muted-foreground">({cert.issuer})</span>
                           </h4>
                           <a
                             href={cert.url}
